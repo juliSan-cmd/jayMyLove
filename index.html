@@ -113,7 +113,7 @@
             justify-content: center;
             position: relative;
             overflow: hidden;
-            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4)), url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23d4af37" opacity="0.1"/><path d="M35,30 L65,30 L75,50 L65,70 L35,70 L25,50 Z" fill="none" stroke="%23d4af37" stroke-width="2" opacity="0.3"/></svg>');
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.4)), url('https://via.placeholder.com/1920x1080?text=Jay+Culver+Tractor+Background');
             background-size: cover;
             color: var(--white);
             text-align: center;
@@ -145,30 +145,20 @@
             border-radius: 50%;
             background-color: rgba(255, 255, 255, 0.1);
             border: 3px solid var(--gold);
-            display: flex;
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
             box-shadow: 0 0 50px rgba(212, 175, 55, 0.6);
             transition: var(--transition);
-            position: relative;
-            cursor: pointer;
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .hero-image:hover {
             transform: scale(1.05);
             box-shadow: 0 0 60px rgba(212, 175, 55, 0.8);
-        }
-
-        .hero-image-placeholder {
-            font-size: 5rem;
-            color: rgba(255, 255, 255, 0.7);
-        }
-
-        .image-instruction {
-            margin-top: 20px;
-            font-size: 0.9rem;
-            opacity: 0.8;
         }
 
         .scroll-down {
@@ -363,14 +353,16 @@
             height: 280px;
             background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(230, 57, 70, 0.1));
             border-radius: 15px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             overflow: hidden;
-            cursor: pointer;
             transition: var(--transition);
             position: relative;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .gallery-item:hover {
@@ -398,12 +390,10 @@
             content: '❤️';
             position: absolute;
             font-size: 2.5rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
             animation: heartBeat 1s;
-        }
-
-        .gallery-placeholder {
-            font-size: 3.5rem;
-            color: var(--gold);
         }
 
         /* Love Note Section */
@@ -582,61 +572,21 @@
             margin-top: 20px;
         }
 
-        /* Photo Management */
-        .photo-manager {
-            display: none;
-            position: fixed;
+        /* Particle Background */
+        .particles {
+            position: absolute;
             top: 0;
             left: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(0, 0, 0, 0.9);
-            z-index: 1001;
-            align-items: center;
-            justify-content: center;
-            flex-direction: column;
-            color: white;
+            z-index: 1;
         }
 
-        .photo-manager-content {
-            background: rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(10px);
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            max-width: 500px;
-            width: 90%;
-        }
-
-        .photo-manager-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-top: 20px;
-        }
-
-        .photo-manager-btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 5px;
-            cursor: pointer;
-            font-family: 'Poppins', sans-serif;
-            font-weight: 500;
-            transition: var(--transition);
-        }
-
-        .btn-primary {
-            background: var(--gold);
-            color: var(--dark);
-        }
-
-        .btn-secondary {
-            background: rgba(255, 255, 255, 0.2);
-            color: white;
-        }
-
-        .photo-manager-btn:hover {
-            transform: translateY(-3px);
+        .particle {
+            position: absolute;
+            background-color: rgba(212, 175, 55, 0.6);
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
         }
 
         /* Animations */
@@ -689,23 +639,6 @@
             0%, 20%, 50%, 80%, 100% { transform: translateY(0) translateX(-50%); }
             40% { transform: translateY(-20px) translateX(-50%); }
             60% { transform: translateY(-10px) translateX(-50%); }
-        }
-
-        /* Particle Background */
-        .particles {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-        }
-
-        .particle {
-            position: absolute;
-            background-color: rgba(212, 175, 55, 0.6);
-            border-radius: 50%;
-            animation: float 8s infinite ease-in-out;
         }
 
         /* Responsive Design */
@@ -804,7 +737,7 @@
     <!-- Navigation -->
     <nav class="navbar">
         <div class="container nav-container">
-            <div class="logo">For Jay ❤️</div>
+            <div class="logo">For Jay , LOML ❤️</div>
             <div class="nav-links">
                 <a href="#home">Home</a>
                 <a href="#about">About</a>
@@ -819,12 +752,11 @@
     <section class="hero" id="home">
         <div class="particles" id="particles"></div>
         <div class="container hero-content">
-            <h1>For the Man Who Rides with Strength – Jay Culver</h1>
-            <p>A tribute to the man who has carried me through life's hardest times.</p>
-            <div class="hero-image" id="heroImage">
-                <div class="hero-image-placeholder">🚜</div>
+            <h1 style="margin-top: 105px;">To the Man Whose Strength and Love Carry Me – Jay Culver</h1>
+            <p>A tribute to the man who has shown me a kind of love, attention, and forgiving heart that no one else ever has. You are my comfort, my joy, and the reason I believe in love.</p>
+            <div class="hero-image">
+                <img src="jay.jpg" alt="Jay Culver">
             </div>
-            <p class="image-instruction">Click on the image to add your photo</p>
         </div>
         <div class="scroll-down">
             <i class="fas fa-chevron-down"></i>
@@ -867,22 +799,22 @@
             <div class="timeline-item">
                 <div class="timeline-content">
                     <div class="timeline-date">The Beginning</div>
-                    <h3>When We First Met</h3>
-                    <p>I'll never forget the first time I saw you. Your smile lit up the room and I knew there was something special about you.</p>
+                    <h3>When We First Connected</h3>
+                    <p>I’ll never forget the first time we crossed paths on Twitter. Your words lit up my screen, and I instantly felt there was something truly special about you.</p>
                 </div>
             </div>
             <div class="timeline-item">
                 <div class="timeline-content">
                     <div class="timeline-date">Growing Closer</div>
-                    <h3>Our First Date</h3>
-                    <p>That evening when we talked for hours and I realized how kind, funny, and genuine you are.</p>
+                    <h3>Our First Conversation</h3>
+                    <p>That first time we spent hours talking, I realized just how kind, funny, and genuine you are.</p>
                 </div>
             </div>
             <div class="timeline-item">
                 <div class="timeline-content">
                     <div class="timeline-date">Special Moment</div>
-                    <h3>The Day You Comforted Me</h3>
-                    <p>When I was going through a difficult time, you were there with unwavering support and love.</p>
+                    <h3>The Day You Lifted Me Up</h3>
+                    <p>In my hardest moments, you were there with steady support and love that never wavered.</p>
                 </div>
             </div>
             <div class="timeline-item">
@@ -898,21 +830,30 @@
     <!-- Gallery Section -->
     <section class="gallery" id="gallery">
         <div class="container">
-            <h2>Our Memories</h2>
+            <h2>Moments of Me, For You 🌹</h2>
             <div class="gallery-grid">
                 <div class="gallery-item">
-                    <div class="gallery-placeholder">📸</div>
+                    <img src="her2.jpg" alt="Gallery Image 1">
                 </div>
                 <div class="gallery-item">
-                    <div class="gallery-placeholder">📸</div>
+                    <img src="her3.jpg" alt="Gallery Image 2">
                 </div>
                 <div class="gallery-item">
-                    <div class="gallery-placeholder">📸</div>
+                    <img src="her4.jpg" alt="Gallery Image 3">
                 </div>
                 <div class="gallery-item">
-                    <div class="gallery-placeholder">📸</div>
+                    <img src="her6.jpg" alt="Gallery Image 4">
                 </div>
+                <div class="gallery-item">
+                    <img src="her7.jpg" alt="Gallery Image 5">
             </div>
+                <div class="gallery-item">
+                    <img src="her8.jpg" alt="Gallery Image 6">
+                </div>
+
+                <div class="gallery-item">
+                    <img src="her9.jpg" alt="Gallery Image 6">
+                </div>
         </div>
     </section>
 
@@ -942,20 +883,7 @@
             <span class="close-modal" id="closeModal">&times;</span>
             <h2>Thank You for Your Support!</h2>
             <p>If you'd like to support this gift and my web development skills, I'd be so grateful. Your generosity helps me continue creating beautiful things.</p>
-            <p>Please ask me for my account details ❤️</p>
-        </div>
-    </div>
-
-    <!-- Photo Manager -->
-    <div class="photo-manager" id="photoManager">
-        <div class="photo-manager-content">
-            <h2>Add Your Special Photo</h2>
-            <p>Select an image to personalize this website</p>
-            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
-            <div class="photo-manager-buttons">
-                <button class="photo-manager-btn btn-primary" onclick="document.getElementById('imageUpload').click()">Choose Photo</button>
-                <button class="photo-manager-btn btn-secondary" id="closePhotoManager">Cancel</button>
-            </div>
+            <p>You know how much I love those little Razer surprises you send me 😍. They always make me smile so big, and I appreciate them more than you know (here's my email : julisandra97@gmail.com) ❤️</p>
         </div>
     </div>
 
@@ -990,57 +918,6 @@
             }
         });
 
-        // Photo management functionality
-        const heroImage = document.getElementById('heroImage');
-        const photoManager = document.getElementById('photoManager');
-        const closePhotoManager = document.getElementById('closePhotoManager');
-        const imageUpload = document.getElementById('imageUpload');
-
-        heroImage.addEventListener('click', () => {
-            photoManager.style.display = 'flex';
-        });
-
-        closePhotoManager.addEventListener('click', () => {
-            photoManager.style.display = 'none';
-        });
-
-        imageUpload.addEventListener('change', function() {
-            const file = this.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) {
-                    heroImage.innerHTML = '';
-                    const img = document.createElement('img');
-                    img.src = e.target.result;
-                    img.style.width = '100%';
-                    img.style.height = '100%';
-                    img.style.objectFit = 'cover';
-                    heroImage.appendChild(img);
-                    photoManager.style.display = 'none';
-                    
-                    // Save to localStorage
-                    localStorage.setItem('jayPhoto', e.target.result);
-                }
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // Check for saved photo
-        window.addEventListener('DOMContentLoaded', () => {
-            const savedPhoto = localStorage.getItem('jayPhoto');
-            if (savedPhoto) {
-                heroImage.innerHTML = '';
-                const img = document.createElement('img');
-                img.src = savedPhoto;
-                img.style.width = '100%';
-                img.style.height = '100%';
-                img.style.objectFit = 'cover';
-                heroImage.appendChild(img);
-            }
-            
-            createParticles();
-        });
-
         // Create particle background
         function createParticles() {
             const particlesContainer = document.getElementById('particles');
@@ -1068,6 +945,11 @@
                 particlesContainer.appendChild(particle);
             }
         }
+
+        // Initialize particles on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+        });
 
         // Scroll animations for sections
         const observerOptions = {
